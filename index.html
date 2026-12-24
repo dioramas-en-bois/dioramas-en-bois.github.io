@@ -229,6 +229,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (t) => t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 function render() {
   list = ALL.filter(i => cur === 'tous' || (cur === 'dioramas' ? !/(^| )(grand|jaquettes)( |$)/.test(i.cat) : i.cat.split(' ').includes(cur)));
+  if (cur === 'tous') { const rk = (c => /(^| )grand( |$)/.test(c) ? 2 : /(^| )jaquettes( |$)/.test(c) ? 1 : 0); list = list.slice().sort((a, b) => rk(a.cat) - rk(b.cat)); }
   $('filters').innerHTML = CATS.map(([id, label]) => {
     const on = id === cur;
     const nb = id === 'tous' ? ALL.length : ALL.filter(i => i.cat.split(' ').includes(id)).length;
