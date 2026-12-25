@@ -208,6 +208,8 @@ a{color:#ffd23f}a:hover{color:#fff3b0}
 #lb .lbsep{height:0;border-top:3px dashed #3a3456;margin:2px 0}
 #lb .lblab{margin:0;font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.6;color:#cfc9e8}
 #lb .lbpay{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 16px;font-weight:800;font-size:16px;background:#ffc439;color:#003087;border:3px solid #0d0b1a;box-shadow:4px 4px 0 #5ce1e6;text-decoration:none;text-align:center}
+#lb .lbhand{display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 16px;font-weight:800;font-size:16px;background:#ffffff;color:#0d0b1a;border:3px solid #0d0b1a;box-shadow:4px 4px 0 #ff5c8a;text-decoration:none;text-align:center}
+#lb .lbhand:hover{background:#ffd23f}
 #lb .lbnote{margin:0;font-size:14px;line-height:1.5;color:#ffffff;border-left:4px solid #ff5c8a;background:#1c1436;padding:10px 12px}
 #lb .lbask{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 16px;font-weight:800;font-size:16px;background:transparent;color:#ff5c8a;border:3px solid #ff5c8a;text-decoration:none;margin-top:auto}
 #lb .lbask:hover{background:#ff5c8a;color:#0d0b1a}
@@ -243,9 +245,10 @@ a{color:#ffd23f}a:hover{color:#fff3b0}
 <p class="lbprice" id="lbprice">25 €</p>
 <div class="lbsep"></div>
 <div id="pprow" style="display: flex; flex-direction: column; gap: 12px">
-<p class="lblab">PAIEMENT EN LIGNE</p>
+<p class="lblab">COMMANDER</p>
 <a id="pp1" href="#" target="_blank" rel="noopener" hidden style="display: none"></a>
 <a id="pp2" class="lbpay" href="#" target="_blank" rel="noopener"></a>
+<a id="pp3" class="lbhand" href="#commander" data-close></a>
 <p class="lbnote"><strong style="color: #ff5c8a">Plusieurs créations ?</strong> Écris-moi avant de payer : un seul colis, frais de port comptés une seule fois.</p>
 </div>
 <a href="#commander" data-close class="lbask">Une question ? Écris-moi ▸</a>
@@ -294,7 +297,7 @@ function showLb(n) {
   $('lbimg').src = i.zoom || i.img; $('lbmedia').className = 'lbmedia' + (i.zoom ? ' views' : ' photo'); $('lbviews').hidden = !i.zoom; if (i.zoom) { $('lbtside').src = i.zoom; $('lbtface').src = i.img; $('lbvside').setAttribute('aria-pressed','true'); $('lbvface').setAttribute('aria-pressed','false'); $('lbvside').onclick = e => { e.stopPropagation(); $('lbimg').src = i.zoom; $('lbvside').setAttribute('aria-pressed','true'); $('lbvface').setAttribute('aria-pressed','false'); }; $('lbvface').onclick = e => { e.stopPropagation(); $('lbimg').src = i.img; $('lbvface').setAttribute('aria-pressed','true'); $('lbvside').setAttribute('aria-pressed','false'); }; } $('lbimg').alt = 'Diorama ' + i.name; gcEv('Modèle ouvert : ' + i.name);
   { const isDio = !/(^| )(grand|jaquettes)( |$)/.test(i.cat); const amt = parseInt(String(i.price || priceOf(i.cat)), 10) || 25;
     $('pp1').href = ppLink(amt + '.00', i.name + (isDio ? ' - diorama monté' : ''), false); $('pp1').textContent = 'PayPal · ' + (isDio ? 'Monté · ' : '') + amt + ' €';
-    $('pprow').style.display = 'flex'; $('pp2').href = ppLink((amt + 8) + '.00', i.name + (isDio ? ' - diorama en kit' : (/(^| )grand( |$)/.test(i.cat) ? ' - grand format' : ' - collection de jaquettes')) + ' (port compris)', true); $('pp2').textContent = 'PayPal · ' + (amt + 8) + ' € ' + (isDio ? '(en kit)' : '(par la poste)'); }
+    $('pprow').style.display = 'flex'; $('pp2').href = ppLink((amt + 8) + '.00', i.name + (isDio ? ' - diorama en kit' : (/(^| )grand( |$)/.test(i.cat) ? ' - grand format' : ' - collection de jaquettes')) + ' (port compris)', true); $('pp2').textContent = 'PayPal · ' + (amt + 8) + ' € · envoi inclus'; $('pp3').textContent = 'Remise en main propre · ' + amt + ' €' + (isDio ? ' · diorama monté' : ''); }
   $('lbname').textContent = i.name; $('lbprice').textContent = i.price || priceOf(i.cat); $('lbpos').textContent = 'N° ' + (open + 1) + ' / ' + list.length;
   $('lb').hidden = false; $('lb').style.display = 'flex';
 }
@@ -314,6 +317,7 @@ function gcEv(p) { try { if (window.goatcounter && window.goatcounter.count) win
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a'); if (!a) return;
   if (a.id === 'pp2' && open >= 0) gcEv('Clic PayPal : ' + list[open].name);
+  else if (a.id === 'pp3') gcEv('Clic main propre : ' + $('lbname').textContent);
   else if (/instagram\.com/.test(a.href)) gcEv('Contact : Instagram');
   else if (/facebook\.com/.test(a.href)) gcEv('Contact : Facebook');
   else if (a.href.indexOf('mailto:') === 0) gcEv('Contact : email');
